@@ -20,6 +20,12 @@ app.use(morgan('dev')); // HTTP request logger (development use)
 // Custom logging middleware
 app.use(logger);
 
+//root route
+app.get('/', (req, res) => {
+  res.json({ message: 'BMS API is running!' });
+});
+
+
 const booksRoutes = require('./routes/books');
 // Book routes
 app.use('/books', booksRoutes);

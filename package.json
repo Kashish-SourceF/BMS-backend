@@ -1,11 +1,11 @@
 {
-  "name": "@kashish-sf/bms-backend",
+  "name": "@kashish-sourcef/bms-backend",
   "version": "1.0.0",
   "description": "Book Management System backend built with Express.js",
   "main": "src/index.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Kashish-SF/bms-backend.git"
+    "url": "git+https://github.com/Kashish-SourceF/BMS-backend.git"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
@@ -15,10 +15,14 @@
     "dev": "nodemon src/index.js"
   },
   "dependencies": {
+    "body-parser": "^2.2.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "morgan": "^1.10.0",
+    "mysql2": "^3.15.1",
+    "sequelize": "^6.37.7",
+    "sequelize-cli": "^6.6.3",
     "uuid": "^9.0.1"
   },
   "devDependencies": {

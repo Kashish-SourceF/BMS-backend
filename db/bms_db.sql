@@ -80,3 +80,5 @@
 -- DESCRIBE Author;
 -- DESCRIBE Category;
 -- DESCRIBE Book;
+
+SHOW TABLES;
