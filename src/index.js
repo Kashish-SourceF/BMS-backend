@@ -1,45 +1,35 @@
-require('dotenv').config();
-const express = require('express');
-// allows ur forntend to run on a different port
-const cors = require('cors');
-//Logs HTTP requests in the console for debugging
-const morgan = require('morgan');
-// import custom middlewares
-const logger = require('./middleware/logger');
-const errorHandler = require('./middleware/errorHandler');
-//initializes express app
+import express from 'express';
+import cors from 'cors';
+import booksRouter from './routes/books.js';
+import authorsRouter from './routes/authors.js';
+import categoriesRouter from './routes/categories.js';
+import logger from './middleware/logger.js';
+import errorHandler from './middleware/errorHandler.js';
+
+
 const app = express();
+const PORT = 3300;
 
-// Built-in middleware
-app.use(express.json()); // parse JSON body
+// Middleware
+app.use(cors());
 
-// Third-party middleware
-app.use(cors());       // enable CORS
-app.use(morgan('dev')); // HTTP request logger (development use)
+app.use(express.json());       //JSON parser
 
-// Custom logging middleware
-app.use(logger);
+app.use(logger);               //Custom logger middleware
 
-//root route
-app.get('/', (req, res) => {
-  res.json({ message: 'BMS API is running!' });
-});
+//Routes
+app.use('/api/books', booksRouter);
+app.use('/api/authors', authorsRouter);
+app.use('/api/categories', categoriesRouter);
 
-
-const booksRoutes = require('./routes/books');
-// Book routes
-app.use('/books', booksRoutes);
-
-// Centralized error handler
+// Error handler 
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 3000;
-//Starts the server and begins listening for HTTP requests
-app.listen(PORT, () => {
-  console.log(`BMS API running on http://localhost:${PORT}`);
+app.get("/",(res,resp)=>{
+  resp.send("Home Page");
 });
-      
 
-
-
-//CORS → Morgan → Logger → Routes → ErrorHandler
+//  Start server
+app.listen(PORT, () => {
+  console.log(`📚 BMS API running at http://localhost:${PORT}/api/books`);
+});

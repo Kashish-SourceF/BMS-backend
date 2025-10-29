@@ -1,6 +1,6 @@
 // Centralized error handler for all errors in the application
 
-module.exports = (err, req, res, next) => {
+const errorHandler = (err, req, res, next) => {
   // Default to status 500 if no status is set
   const statusCode = err.status || 500;
 
@@ -17,3 +17,5 @@ module.exports = (err, req, res, next) => {
     }
   });
 };
+
+export default errorHandler;
