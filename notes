@@ -1,0 +1,3 @@
+  ** Transactions**
+-> Do a set of database operations as a single unit — either all succeed or all fail.
+-> If one fails, the database undoes everything, so your data never gets into a half-updated or corrupted state.
